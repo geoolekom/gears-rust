@@ -237,6 +237,7 @@ impl Admission {
 /// no model proposed it and no connector sent it.
 fn broken_rule(plan: &Plan, rules: &AdmissionRules) -> Option<DropReason> {
     let by_a_person = plan.origin.written_by_a_person();
+    eprintln!("DIAG admit steps={:?}", plan.steps.iter().map(|s| format!("{}:{:?}", s.entity_kind, s.confidence)).collect::<Vec<_>>());
 
     // @cpt-begin:cpt-cf-construct-algo-admission-admit:p1:inst-admit-trust
     if let Origin::Connector { connector, .. } = &plan.origin

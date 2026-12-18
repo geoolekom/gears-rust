@@ -80,6 +80,7 @@ pub fn gate(
                 if !said_before {
                     signals.push(signal.to_owned());
                 }
+                eprintln!("DIAG gate {} conf={:?} signals={}", step.entity_kind, step.confidence, signals.len());
                 let sure = step
                     .confidence
                     .is_some_and(|confidence| confidence >= PROMOTION_CONFIDENCE);
