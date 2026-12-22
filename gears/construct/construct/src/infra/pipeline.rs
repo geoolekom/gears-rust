@@ -185,11 +185,11 @@ pub struct Pipeline {
     pub schema_effects: Arc<dyn SchemaEffects>,
 }
 
-/// How long manage-facts may take: [`WRITE_BUDGET`] for the steps before the write, as the other write paths have,
-/// and 27 seconds for the whole call, the write included, inside the API gateway's 30-second request timeout.
+/// How long manage-facts may take: 240 seconds for the steps before the write, so a whole day of conversation fits,
+/// and 270 seconds for the whole call, the write included; the host raises the gateway request timeout to match.
 pub(crate) const MANAGE_BUDGET: ManageBudget = ManageBudget {
-    before_write: WRITE_BUDGET,
-    answer: Duration::from_secs(27),
+    before_write: Duration::from_secs(240),
+    answer: Duration::from_secs(270),
 };
 
 /// Build the pipeline from the config.

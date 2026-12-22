@@ -194,7 +194,7 @@ pub struct PatchSubjectSchemaRequest {
 pub const MESSAGE_LIMIT: usize = 4_000;
 /// The longest `conversation` a manage-facts call takes, in characters. It is sent again in every round of the agent
 /// loop, so it is bounded by the token cap over the rounds.
-pub const CONVERSATION_LIMIT: usize = 16_000;
+pub const CONVERSATION_LIMIT: usize = 400_000;
 
 /// What the subject told an agent, for the gear to decide on and store.
 #[derive(Debug)]
@@ -204,10 +204,10 @@ pub struct ManageFactsRequest {
     /// What the subject said, at most 4 000 characters.
     #[schema(max_length = 4000)]
     pub message: String,
-    /// The agent's recent conversation, which shows what the message refers to, at most 16 000 characters. No fact is
+    /// The agent's recent conversation, which shows what the message refers to, at most 400 000 characters. No fact is
     /// taken from it alone.
     #[serde(default)]
-    #[schema(max_length = 16000)]
+    #[schema(max_length = 400000)]
     pub conversation: String,
 }
 
