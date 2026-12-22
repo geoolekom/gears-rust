@@ -128,8 +128,9 @@ pub fn record_input(
     ))
 }
 
-/// What the subject told an agent and the recent conversation, with the numbered profile, as the model gets them,
-/// marked as data. Both texts are JSON strings, so neither can close its block or open another.
+/// What the subject told an agent and the conversation, with the numbered profile, as the model gets them, marked as
+/// data. The conversation comes first and what the person said last, so the part that grows only at its end is a
+/// stable prefix. Both texts are JSON strings, so neither can close its block or open another.
 #[must_use]
 pub fn message_input(message: &AgentMessage, numbered_profile: &str) -> String {
     let profile = if numbered_profile.is_empty() {
@@ -143,10 +144,10 @@ pub fn message_input(message: &AgentMessage, numbered_profile: &str) -> String {
         Value::from(message.conversation.as_str()).to_string()
     };
     format!(
-        "<message>\nThe person said: {}\nRecent conversation: {}\n</message>\n\n<profile>\n{}\n</profile>",
-        as_data(&Value::from(message.message.as_str()).to_string()),
+        "<conversation>\n{}\n</conversation>\n\n<profile>\n{}\n</profile>\n\n<message>\nThe person said: {}\n</message>",
         as_data(&conversation),
-        as_data(profile)
+        as_data(profile),
+        as_data(&Value::from(message.message.as_str()).to_string())
     )
 }
 

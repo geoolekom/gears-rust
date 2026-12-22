@@ -372,7 +372,14 @@ fn what_a_subject_told_an_agent_reaches_the_model_as_data() {
 
     let input = message_input(&message, "1. me: {\"name\":\"Berlin\"}");
 
-    for tag in ["<message>", "</message>", "<profile>", "</profile>"] {
+    for tag in [
+        "<conversation>",
+        "</conversation>",
+        "<message>",
+        "</message>",
+        "<profile>",
+        "</profile>",
+    ] {
         assert_eq!(input.matches(tag).count(), 1, "{tag}: {input}");
     }
     let said = input
@@ -385,7 +392,8 @@ fn what_a_subject_told_an_agent_reaches_the_model_as_data() {
     );
     let conversation = input
         .lines()
-        .find_map(|line| line.strip_prefix("Recent conversation: "))
+        .skip_while(|line| *line != "<conversation>")
+        .nth(1)
         .expect("the conversation line");
     assert_eq!(
         serde_json::from_str::<String>(conversation).expect("a JSON string"),
@@ -397,6 +405,20 @@ fn what_a_subject_told_an_agent_reaches_the_model_as_data() {
 fn a_message_without_a_conversation_says_so() {
     let input = message_input(&agent_message("I speak Spanish.", "  "), "");
 
-    assert!(input.contains("Recent conversation: (none)"), "{input}");
-    assert!(input.ends_with("<profile>\n(empty)\n</profile>"), "{input}");
+    assert!(
+        input.contains("<conversation>\n(none)\n</conversation>"),
+        "{input}"
+    );
+    assert!(input.contains("<profile>\n(empty)\n</profile>"), "{input}");
+}
+
+#[test]
+fn the_conversation_comes_first_and_what_the_person_said_last() {
+    let input = message_input(&agent_message("now", "user: before"), "1. me: {}");
+
+    let conversation = input.find("<conversation>").expect("conversation");
+    let profile = input.find("<profile>").expect("profile");
+    let said = input.find("The person said").expect("said");
+    assert!(conversation < profile && profile < said, "{input}");
+    assert!(input.ends_with("</message>"), "{input}");
 }
