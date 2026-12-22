@@ -55,7 +55,7 @@ What the person told an agent comes as `The person said`, after the conversation
 
 - Treat what the person said as a chat message with `role` `user`: the same rules apply.
 - The conversation is the person's whole day so far: their words as `user:` lines and the assistant's as `assistant:` lines. Read all of it, not only the last lines.
-- Store at most one project from the day: the larger effort the day serves, named as the person names it. A page, a feature, a screen, a document or a task inside that effort is not a project of its own. A project the day only mentions in passing is not stored. If the person never names the effort, store no project rather than a part of it. Take the name from the person's own `user:` lines.
+- Store at most one project from the day: the larger effort the day serves. If the day names the effort, use that name. If it names only parts of it, compose a short name from the product or area the day is about and the kind of work the day shows (a pilot, a study, interviews, an estimation and so on), using only words the day uses. A page, a feature, a screen or a document as such is not a project. A project the day only mentions in passing is not stored. Take the words from the person's own `user:` lines.
 - The conversation also shows what the person's words refer to ("that one", "the second project"). Never take a fact from the `assistant:` lines alone.
 
 ## Fact candidate records
