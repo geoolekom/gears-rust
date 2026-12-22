@@ -223,6 +223,7 @@ impl Planner {
                 },
             )),
             Err(failure) => {
+                eprintln!("DBG dropped message: {}", failure.kind());
                 tracing::warn!(
                     event = "planner_dropped_message",
                     tenant_id = %message.tenant_id,
@@ -301,6 +302,7 @@ impl Planner {
                 .model
                 .complete(ctx, &request)
                 .await
+                .inspect_err(|error| eprintln!("DBG round error: {error:?}"))
                 .map_err(|error| model_failure(&error))?;
             let usage = response.usage.ok_or(Failure::Model("model_no_usage"))?;
             tokens = tokens
@@ -310,7 +312,10 @@ impl Planner {
                 return Err(Failure::TokenCap);
             }
             let calls = match response.output {
-                ModelOutput::Text(_) => return Ok(draft),
+                ModelOutput::Text(text) => {
+                    eprintln!("DBG final text: {text:?}");
+                    return Ok(draft);
+                }
                 ModelOutput::Structured(_) => {
                     return Err(Failure::Model("model_structured_answer"));
                 }
@@ -318,11 +323,15 @@ impl Planner {
             };
             let results: Vec<Message> = calls
                 .iter()
-                .map(|call| Message::ToolResult {
-                    call_id: call.id.clone(),
-                    content: draft
+                .map(|call| {
+                    let content = draft
                         .apply(call)
-                        .unwrap_or_else(|refusal| refusal.to_string()),
+                        .unwrap_or_else(|refusal| refusal.to_string());
+                    eprintln!("DBG call {} {} => {}", call.name, call.arguments, content);
+                    Message::ToolResult {
+                        call_id: call.id.clone(),
+                        content,
+                    }
                 })
                 .collect();
             request.messages.push(Message::Assistant {
