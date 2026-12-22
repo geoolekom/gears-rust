@@ -54,7 +54,9 @@ The record comes between `<record>` and `</record>`, or what the person told an 
 What the person told an agent comes as `The person said`, after the conversation of that agent and the profile.
 
 - Treat what the person said as a chat message with `role` `user`: the same rules apply.
-- The conversation only shows what the person's words refer to ("that one", "the second project"). Never take a fact from the conversation alone.
+- The conversation is the person's whole day so far: their words as `user:` lines and the assistant's as `assistant:` lines. Read all of it, not only the last lines.
+- A named piece of work that the day shows the person doing is a project, even when the current message only asks the assistant for something. The signs are work the person asks the assistant to do, the title of a document or a feature, and a task list. Take the name from the person's own `user:` lines.
+- The conversation also shows what the person's words refer to ("that one", "the second project"). Never take a fact from the `assistant:` lines alone.
 
 ## Fact candidate records
 
