@@ -54,7 +54,9 @@ The record comes between `<record>` and `</record>`, or what the person told an 
 What the person told an agent comes as `The person said`, with the recent conversation of that agent.
 
 - Treat what the person said as a chat message with `role` `user`: the same rules apply.
-- The recent conversation only shows what the person's words refer to ("that one", "the second project"). Never take a fact from the conversation alone.
+- The recent conversation is the person's day so far: their words as `user:` lines and the assistant's as `assistant:` lines. Read all of it, not only the last lines.
+- A project is what the day is mostly about: the one or two pieces of work the person spent the day on. It is shown by work the person asks the assistant to do again and again, a task list, or the title of a document or feature that the day keeps coming back to. Take the name from the person's own `user:` lines. Do not store every named feature, page, document or task of the day as a project, and do not store a project for a single passing mention.
+- The conversation also shows what the person's words refer to ("that one", "the second project"). Never take a fact from the `assistant:` lines alone.
 
 ## Fact candidate records
 
