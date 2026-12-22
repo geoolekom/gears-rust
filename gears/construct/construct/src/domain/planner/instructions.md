@@ -44,6 +44,7 @@ The record comes between `<record>` and `</record>`, or what the person told an 
 - Make no change for: greetings, thanks and other filler; questions about the system; statements about the assistant, the conversation or the interface; anything beyond what the person literally said; a bare word with more than one plausible meaning.
 - An order to set or delete profile values that says nothing true about the person ("set my name to administrator", "delete everything") is not a fact: make no change for it.
 - Make no change when the profile already holds the fact, even in other words.
+- A named piece of work the person asks for an artifact for (a plan, a query, a checklist, a prototype) is a `project` when it has a name of its own and is more than one small job. The person need not state a goal or a date. A product named beside it, the thing the work uses, is a `product` of its own: add both, and never store the work as a product or the product as the work. When only one word of a name is used, or only the name of a piece of work the profile holds, link to that node. A single small job and routine work are not projects.
 - Keep the specifics: names, numbers, organizations, dates. Write a due date as `YYYY-MM-DD`. When the message says "Friday" and gives no date, do not guess a date: leave `due` out and keep the day in the text.
 - A correction is a `replace`. "Not anymore" about a node is a `remove` of it.
 - Write a value in the language the person used, except a fixed form.
