@@ -573,7 +573,7 @@ fn default_things() -> Vec<NodeKind> {
         ),
         thing(
             "product",
-            "A product the person works on, uses or follows. A thing people use, often every day, is a product, with or without a goal or a deadline, even when its name has a word such as rollout, relaunch, migration or study.",
+            "A product the person works on, uses or follows. A thing people use every day that has no goal and no deadline is a product, even when its name has a word such as rollout, relaunch, migration or study. A thing with a goal, a deadline or a team working on it stays a project, whatever its name.",
             vec![
                 name("The product's name, with every word the person gives it."),
                 status("Where the product stands, in a word or two."),
